@@ -1,6 +1,6 @@
 # Frontend Knowledge Base
 
-基于 [VitePress](https://vitepress.dev/) 的前端知识体系文档站，涵盖基础、工程化、架构与 Agent 等主题。
+基于 [VitePress](https://vitepress.dev/) 的前端知识体系文档站，涵盖基础、工程化、架构与 AI 等主题。
 
 ## 本地开发
 

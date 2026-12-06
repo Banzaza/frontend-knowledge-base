@@ -10,6 +10,7 @@ const SKIP_FILES = new Set([
   'markdown-examples.md',
 ])
 const SKIP_DIRS = new Set(['.vitepress', 'node_modules', 'scripts', '.git'])
+const TOP_DIR_ORDER = ['基础', '工程化', '架构', 'AI']
 
 function mdLink(absPath: string): string {
   const rel = path.relative(ROOT, absPath).replace(/\\/g, '/')
@@ -34,11 +35,19 @@ function pageTitle(filePath: string): string {
 function scan(dir: string): DefaultTheme.SidebarItem[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true })
   const items: DefaultTheme.SidebarItem[] = []
+  const isRoot = dir === ROOT
 
   const sorted = entries
     .filter((e) => !e.name.startsWith('.') && !SKIP_DIRS.has(e.name))
     .sort((a, b) => {
       if (a.isDirectory() !== b.isDirectory()) return a.isDirectory() ? -1 : 1
+      if (isRoot && a.isDirectory() && b.isDirectory()) {
+        const ia = TOP_DIR_ORDER.indexOf(a.name)
+        const ib = TOP_DIR_ORDER.indexOf(b.name)
+        if (ia !== -1 || ib !== -1) {
+          return (ia === -1 ? Infinity : ia) - (ib === -1 ? Infinity : ib)
+        }
+      }
       return a.name.localeCompare(b.name, 'zh')
     })
 
@@ -52,10 +61,33 @@ function scan(dir: string): DefaultTheme.SidebarItem[] {
       continue
     }
     if (!entry.name.endsWith('.md') || entry.name === 'index.md') continue
-    if (dir === ROOT && SKIP_FILES.has(entry.name)) continue
+    if (isRoot && SKIP_FILES.has(entry.name)) continue
     items.push({ text: pageTitle(full), link: mdLink(full) })
   }
   return items
 }
 
+function firstLink(item: DefaultTheme.SidebarItem): string | undefined {
+  if (item.link) return item.link
+  if (item.items) {
+    for (const child of item.items) {
+      const found = firstLink(child)
+      if (found) return found
+    }
+  }
+  return undefined
+}
+
 export const generatedSidebar: DefaultTheme.SidebarItem[] = scan(ROOT)
+
+export const generatedNav: DefaultTheme.NavItem[] = [
+  { text: '首页', link: '/' },
+  ...generatedSidebar.flatMap((item): DefaultTheme.NavItem[] => {
+    const link = firstLink(item)
+    if (!link || !item.text) return []
+    if (item.items?.length) {
+      return [{ text: item.text, link, activeMatch: `^/${item.text}/` }]
+    }
+    return [{ text: item.text, link }]
+  }),
+]
