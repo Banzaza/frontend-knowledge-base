@@ -16,7 +16,7 @@
 
 1. 基础选择器
 
-- 通用选择器：*，匹配页面上所有的元素。
+- 通用选择器：\*，匹配页面上所有的元素。
 - 标签选择器（元素选择器）：如 div、p、h1，匹配特定 HTML 标签。
 - 类选择器：如 .box、.active，匹配带有指定 class 属性的元素。
 - ID 选择器：如 #header，匹配带有指定 id 属性的元素（在一个页面中应是唯一的）。
@@ -75,17 +75,17 @@
 
 ## css中有哪些方式可以隐藏页面元素？有什么区别?如果同时还要保证屏幕阅读器可用呢？
 
-1. ```display: none;```：最彻底的隐藏。元素直接从渲染树（Render Tree）中移除，不占据任何排版空间。因为彻底不存在了，所以鼠标点不到，屏幕阅读器也直接无视它。
-2. ```visibility: hidden;```：相当于变成了“隐形人”。元素空间依然保留（页面会留白），但你看不到它。具有继承性：如果父元素设置了隐藏，子元素也会隐藏；但如果子元素单独设置 visibility: visible;，子元素会重新显示。
-3. ```opacity: 0;```：只是把透明度调到了 0。它依然占据空间，并且最致命的是它仍然可以被点击、聚焦和响应各种 JS 事件，屏幕阅读器可阅读。
-4. ```content-visibility: hidden;```：现代 CSS 属性，主要用于性能优化。它会跳过该元素及其子元素的渲染（包括布局和绘制），能极大提升长页面的滚动和加载性能。
+1. `display: none;`：最彻底的隐藏。元素直接从渲染树（Render Tree）中移除，不占据任何排版空间。因为彻底不存在了，所以鼠标点不到，屏幕阅读器也直接无视它。
+2. `visibility: hidden;`：相当于变成了“隐形人”。元素空间依然保留（页面会留白），但你看不到它。具有继承性：如果父元素设置了隐藏，子元素也会隐藏；但如果子元素单独设置 visibility: visible;，子元素会重新显示。
+3. `opacity: 0;`：只是把透明度调到了 0。它依然占据空间，并且最致命的是它仍然可以被点击、聚焦和响应各种 JS 事件，屏幕阅读器可阅读。
+4. `content-visibility: hidden;`：现代 CSS 属性，主要用于性能优化。它会跳过该元素及其子元素的渲染（包括布局和绘制），能极大提升长页面的滚动和加载性能。
 
-保证屏幕阅读器可用的最佳实践：经典无障碍隐藏类（.sr-only / .visually-hidden），其核心原理是：让元素保持在渲染树中，但不设置 display: none，而是通过绝对定位将其裁剪到一个 1px * 1px 极小的隐藏区域中，并移出可视区，视觉上完全消失，不占用物理空间，但因为它在 HTML 结构中正常存在且未被标记为隐藏，屏幕阅读器可以完美地朗读它。
+保证屏幕阅读器可用的最佳实践：经典无障碍隐藏类（.sr-only / .visually-hidden），其核心原理是：让元素保持在渲染树中，但不设置 display: none，而是通过绝对定位将其裁剪到一个 1px \* 1px 极小的隐藏区域中，并移出可视区，视觉上完全消失，不占用物理空间，但因为它在 HTML 结构中正常存在且未被标记为隐藏，屏幕阅读器可以完美地朗读它。
 
 ## 元素水平垂直居中的方法有哪些？如果元素不定宽高呢？
 
-1. Grid 布局：```place-items: center```
-2. Flex 布局：```align-items: center```
+1. Grid 布局：`place-items: center`
+2. Flex 布局：`align-items: center`
 3. 绝对定位 + transform: translate(-50%, -50%)
 4. Flex/Grid 配合 margin: auto
 
@@ -196,7 +196,7 @@ CSS Grid（网格布局） 是 CSS 中最强大的二维布局系统。
 
 - 由多个单元格组合而成的矩形区域，可以通过指定起始和结束的网格线来划定。
 
-二、Grid 布局的绝对优势 
+二、Grid 布局的绝对优势
 
 为什么说 Grid 是现代 CSS 布局的终极利器？相比传统的浮动和 Flexbox，它的优势主要体现在以下几个方面：
 
@@ -254,9 +254,9 @@ BFC（Block Formatting Context，块级格式化上下文）是 Web 页面可视
 
 ## 列举不同的清除浮动的技巧，并指出它们各自适用的使用场景
 
-1. ::after 伪元素法（Clearfix），在父元素末尾插入隐藏块级伪元素并设置 ```clear: both```，是最推荐的标准方案。不增加多余 HTML 节点，不会裁剪溢出内容。
-2. display: flow-root（现代 BFC），直接在父元素上设置 ```display: flow-root;```，最简洁优雅的现代方案。创建一个 BFC，不支持极老旧的 IE 浏览器（现代浏览器已全面支持）。
-3. 在父元素上设置 ```overflow: hidden 或 auto```， 触发 BFC，兼容性极好（支持所有历史浏览器），有副作用大，会裁剪超出父容器的阴影（box-shadow）、下拉菜单或 Tooltip，或出现意外滚动条。
+1. ::after 伪元素法（Clearfix），在父元素末尾插入隐藏块级伪元素并设置 `clear: both`，是最推荐的标准方案。不增加多余 HTML 节点，不会裁剪溢出内容。
+2. display: flow-root（现代 BFC），直接在父元素上设置 `display: flow-root;`，最简洁优雅的现代方案。创建一个 BFC，不支持极老旧的 IE 浏览器（现代浏览器已全面支持）。
+3. 在父元素上设置 `overflow: hidden 或 auto`， 触发 BFC，兼容性极好（支持所有历史浏览器），有副作用大，会裁剪超出父容器的阴影（box-shadow）、下拉菜单或 Tooltip，或出现意外滚动条。
 4. 在浮动元素末尾添加 `<div style="clear: both;"></div>`，全浏览器兼容，在页面中增加了无用 DOM 节点，增加维护成本。
 
 ## 你会如何解决特定浏览器的样式问题？
@@ -267,7 +267,7 @@ BFC（Block Formatting Context，块级格式化上下文）是 Web 页面可视
 
 JS 可以通过 window.matchMedia() API 监听媒体查询
 
-- 安全区适配（Safe Area）：针对 iPhone 等带刘海或底部小白条的设备，在 HTML ``<meta name="viewport">`` 中开启 viewport-fit=cover，并在 CSS 中使用 padding-bottom: env(safe-area-inset-bottom); 防止底部按钮被系统手势条遮挡。
+- 安全区适配（Safe Area）：针对 iPhone 等带刘海或底部小白条的设备，在 HTML `<meta name="viewport">` 中开启 viewport-fit=cover，并在 CSS 中使用 padding-bottom: env(safe-area-inset-bottom); 防止底部按钮被系统手势条遮挡。
 - 使用 @media (hover: hover) 区分支持鼠标悬停的设备与纯触屏设备，避免手机点击后 :hover 样式一直卡住不消失，用 touch-action: manipulation; 消除移动端点击延迟并防止双击意外放大页面
 
 ## 在书写高效 CSS 时会有哪些问题需要考虑？
@@ -387,7 +387,7 @@ CSS 的权重计算通常分为四个等级（从高到低）：
 2. ID 选择器（如 #header）
 3. 类选择器、属性选择器和伪类（如 .class、[type="text"]、:hover）
 4. 元素和伪元素选择器（如 div、p、::before）
-类选择器和属性选择器同属于 第 3 等级（在经典的 (0, 0, 0, 0) 权重表示法中，它们都贡献 0, 0, 1, 0 的分数）。
+   类选择器和属性选择器同属于 第 3 等级（在经典的 (0, 0, 0, 0) 权重表示法中，它们都贡献 0, 0, 1, 0 的分数）。
 
 ## 为什么会发生样式抖动
 
@@ -485,7 +485,18 @@ Webkit 专有伪元素（广泛兼容 Chrome、Edge、Safari） 以及 现代 CS
 
 ```css
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
 }
 ```
 

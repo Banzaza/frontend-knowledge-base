@@ -22,12 +22,14 @@
 将 Vite 的内部机制拆分为以下 5 个独立专题进行深度学习：
 
 ### 1. 依赖预构建（Dependency Pre-Bundling）
+
 - **为什么需要**：
   1. **协议兼容**：将 `node_modules` 中的 CommonJS / UMD 模块转换为浏览器可识别的 ESM 格式。
   2. **性能优化**：把包含成百上千个小文件的依赖（如 `lodash-es`）合并为单个模块，避免浏览器瞬间发起海量 HTTP 请求导致网络拥塞。
 - **关键点**：`esbuild` 扫描入口依赖、缓存机制（`node_modules/.vite` 下的 `_metadata.json` 与强缓存 HTTP 头 `max-age=31536000,immutable`）。
 
 ### 2. 开发服务器与请求拦截（Dev Server & Transform）
+
 - **核心流程**：
   1. 启动 HTTP 服务器（基于 `connect` 中间件机制）。
   2. 拦截浏览器发出的请求（如 `/src/main.tsx`、`/@modules/vue`、`/@vite/client`）。
@@ -35,16 +37,19 @@
   4. **按需编译**：针对 `.ts`、`.jsx`、`.vue`、`.css` 等文件实时转译为标准 JS/ESM 返回给浏览器。
 
 ### 3. 模块依赖图（Module Graph）
+
 - **核心概念**：Vite 在服务端维护了一张基于内存的 `ModuleGraph`（包含 `ModuleNode` 节点），记录每个模块的 URL、文件路径、导入者（`importers`）和被导入者（`importedModules`）。
 - **作用**：它是实现按需缓存失效和精准热更新（HMR）的数据基础。
 
 ### 4. 插件机制（Plugin Container）
+
 - **设计精髓**：Vite 复用并扩展了 Rollup 的插件接口（通过内部的 `PluginContainer` 模拟 Rollup 的构建生命周期）。
 - **必学钩子**：
   - **通用钩子**（开发与生产都执行）：`options`、`buildStart`、`resolveId`、`load`、`transform`、`buildEnd`、`closeBundle`。
   - **Vite 独有钩子**：`config`、`configResolved`、`configureServer`、`transformIndexHtml`、`handleHotUpdate`。
 
 ### 5. 模块热更新（HMR 机制）
+
 - **完整链路**：
   1. **注入客户端**：在 `index.html` 中自动注入 `/@vite/client` 脚本，建立与服务端的 **WebSocket** 连接。
   2. **监听变更**：服务端通过 `chokidar` 监听文件修改。

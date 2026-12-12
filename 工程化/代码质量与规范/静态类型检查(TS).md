@@ -336,7 +336,7 @@ TypeScript 中的类（class）在完全兼容 ES6 原生 class 语法的基础�
 
 二、 综合代码示例
 
-```typescript
+````typescript
 abstract class BaseService {
   // 参数属性简写：自动创建 protected readonly serviceName 属性并赋值
   constructor(protected readonly serviceName: string) {}
@@ -629,11 +629,11 @@ export function add(a: number, b: number): number {
 // app.ts
 import { add } from "./math";
 console.log(add(1, 2));
-```
+````
 
 2. 命名空间写法及编译产物
 
-```typescript
+````typescript
 // validation.ts
 namespace Validation {
   const lettersRegexp = /^[A-Za-z]+$/; // 内部私有
@@ -706,7 +706,7 @@ export function UserCard({
 interface CustomButtonProps extends React.ComponentPropsWithoutRef<"button"> {
   variant?: "primary" | "danger";
 }
-```
+````
 
 2. 常用 Hooks 的类型标注
 
@@ -789,7 +789,7 @@ export function useAuth() {
 
 - 自定义 Hook 返回值：若返回数组形式（类似 useState），务必加上 as const 断言，否则 TS 会将其推导为宽泛的联合数组而非固定位置的元组：
 
-```tsx
+````tsx
 function useToggle(initial = false) {
   const [state, setState] = useState(initial);
   const toggle = () => setState((prev) => !prev);
@@ -847,13 +847,13 @@ function useToggle(initial = false) {
   // 3. computed 自动推导返回类型，也可显式指定 computed<string>(() => ...)
   const displayName = computed(() => currentUser.value?.name ?? "游客");
 </script>
-```
+````
 
 1. 组件通信：defineProps 与 defineEmits（纯类型声明）
 
 利用编译期泛型宏，无需编写繁琐的运行时 PropType，还可直接解构 Props 并赋予默认值（Vue 3.5+ 原生支持响应式 Props 解构）：
 
-```html
+````html
 <script setup lang="ts">
   // 1. 声明 Props 接口并直接解构赋默认值
   interface CardProps {
@@ -948,11 +948,11 @@ type MyPick<T, K extends keyof T> = {
 
 ```typescript
 type MyOmit<T, K extends keyof any> = Pick<T, Exclude<keyof T, K>>;
-```
+````
 
 (注：如果不依赖内置 Pick 和 Exclude，完全展开的写法如下：)
 
-```typescript
+````typescript
 type MyOmitStandalone<T, K extends keyof any> = {
   [P in keyof T as P extends K ? never : P]: T[P];
 };
@@ -1033,7 +1033,7 @@ feedDog = feedAnimal; // 安全：feedAnimal 只需要 name 属性，传入 Dog 
 
 // 反过来则不安全：
 // feedAnimal = feedDog; //  报错：feedDog 内部会调用 d.bark()，若传入一只普通 Animal（如 Cat）会运行时崩溃
-```
+````
 
 1. 四种变型（Variance）快速对比
 
@@ -1091,7 +1091,7 @@ updateUser(1, { name: "Bob" }); // 合法
 
 内置的 `Partial<T>` 属于浅层转换（仅作用于第一层属性）。如果对象内部包含嵌套子对象，需要结合条件类型进行递归处理：
 
-```typescript
+````typescript
 type DeepPartial<T> = {
   [P in keyof T]?: T[P] extends object
     ? T[P] extends Function // 排除函数类型（函数在 TS 中也是 object 的子类型）
@@ -1196,3 +1196,4 @@ function withLog<T extends (...args: any[]) => any>(fn: T) {
 - 提取数组元素类型：type ElementType<T> = T extends (infer U)[] ? U : T;
 - 提取 Promise 内部值：type PromiseValue<T> = T extends Promise<infer V> ? V : T;
 - 字符串模板匹配提取：type TrimLeft<S extends string> = S extends ${infer Rest} ? TrimLeft<Rest> : S;
+````

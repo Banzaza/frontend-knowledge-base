@@ -110,14 +110,14 @@ JavaScript 是一种弱类型语言，其类型转换机制分为显式类型转
 
 ## JavaScript原型，原型链 ? 有什么特点？
 
-原型（Prototype）是 JavaScript 实现对象属性共享与继承的基石，本质上是一个普通对象；原型链（Prototype Chain）则是对象之间通过隐式原型指针（[[Prototype]] / __proto__）串联起来的单向查找链条，终点是 null。
+原型（Prototype）是 JavaScript 实现对象属性共享与继承的基石，本质上是一个普通对象；原型链（Prototype Chain）则是对象之间通过隐式原型指针（[[Prototype]] / **proto**）串联起来的单向查找链条，终点是 null。
 
 一、 原型的核心“三角关系”
 
 在 JavaScript 中，几乎所有对象都有原型，理解以下三个核心属性就能打通整个原型机制：
 
 1. prototype（显式原型）：只有函数（Function）才拥有的属性（箭头函数除外）。它指向一个对象，这个对象包含了所有实例共享的属性和方法。
-2. __proto__（隐式原型）：所有对象（包括函数和实例）都拥有的内部指针（标准规范为 [[Prototype]]，现代开发推荐使用 Object.getPrototypeOf() 访问）。它指向创建该对象的构造函数的 prototype。
+2. **proto**（隐式原型）：所有对象（包括函数和实例）都拥有的内部指针（标准规范为 [[Prototype]]，现代开发推荐使用 Object.getPrototypeOf() 访问）。它指向创建该对象的构造函数的 prototype。
 3. constructor（构造器）：原型对象（prototype）上默认自带的属性，指回构造函数本身。
 
 二、 什么是原型链？（查找机制）
@@ -125,9 +125,9 @@ JavaScript 是一种弱类型语言，其类型转换机制分为显式类型转
 当你访问一个对象的属性或方法（例如 p1.toString()）时，JS 引擎会按照以下路径进行查找：
 
 1. 先查自身：在 p1 自身属性中找，找到直接返回。
-2. 沿链向上：没找到，就顺着 p1.__proto__ 去 Person.prototype 中找（找到了 sayHi）。
-3. 继续向上：还没找到，就顺着 Person.prototype.__proto__ 去 Object.prototype 中找（找到了 toString）。
-4. 抵达终点：如果到了 Object.prototype.__proto__（即 null）依然没找到，查找结束，返回 undefined（如果是调用不存在的方法则抛出 TypeError）。
+2. 沿链向上：没找到，就顺着 p1.**proto** 去 Person.prototype 中找（找到了 sayHi）。
+3. 继续向上：还没找到，就顺着 Person.prototype.**proto** 去 Object.prototype 中找（找到了 toString）。
+4. 抵达终点：如果到了 Object.prototype.**proto**（即 null）依然没找到，查找结束，返回 undefined（如果是调用不存在的方法则抛出 TypeError）。
 
 三、 原型与原型链的五大核心特点
 
@@ -149,7 +149,7 @@ JavaScript 是一种弱类型语言，其类型转换机制分为显式类型转
 
 5. 所有函数的终极归宿（鸡生蛋问题）
 
-- 所有函数（包括 Object、Array、Function 自己）都是 Function 的实例，因此 Function.__proto__ === Function.prototype（为 true），而 Function.prototype.__proto__ === Object.prototype。这意味着函数也是对象，最终依然汇入 Object.prototype。
+- 所有函数（包括 Object、Array、Function 自己）都是 Function 的实例，因此 Function.**proto** === Function.prototype（为 true），而 Function.prototype.**proto** === Object.prototype。这意味着函数也是对象，最终依然汇入 Object.prototype。
 
 ES6 引入的 class、extends、super 关键字，在底层完全是基于原型和原型链实现的“语法糖”
 
@@ -163,13 +163,13 @@ ES6 引入的 class、extends、super 关键字，在底层完全是基于原型
 function Parent(name) {
   this.name = name;
 }
-Parent.prototype.sayName = function() {
+Parent.prototype.sayName = function () {
   console.log(this.name);
 };
 
 function Child(name, age) {
   // 1. 借用构造函数：将父类实例属性绑定到子类实例上（解决引用属性共享问题）
-  Parent.call(this, name); 
+  Parent.call(this, name);
   this.age = age;
 }
 
@@ -179,7 +179,7 @@ Child.prototype = Object.create(Parent.prototype);
 // 3. 修复 constructor 指向（否则会指向 Parent）
 Child.prototype.constructor = Child;
 
-Child.prototype.sayAge = function() {
+Child.prototype.sayAge = function () {
   console.log(this.age);
 };
 ```
@@ -245,7 +245,7 @@ typeof 用来检测基本数据类型，instanceof 用来检测引用数据类�
 ## 说说new操作符具体干了什么？
 
 1. 创建一个全新的空对象：在内存中开辟空间，创建一个空对象。
-2. 绑定原型链（链接 [[Prototype]]）：将这个新对象的内部原型（__proto__）指向构造函数的 prototype 属性（即 obj.__proto__ = Constructor.prototype）。
+2. 绑定原型链（链接 [[Prototype]]）：将这个新对象的内部原型（**proto**）指向构造函数的 prototype 属性（即 obj.**proto** = Constructor.prototype）。
 3. 绑定 this 并执行构造函数：将构造函数内部的 this 指向这个新创建的对象，并传入参数执行构造函数体内的代码，从而为新对象挂载实例属性。
 4. 判断返回值并返回对象：如果构造函数显式返回了一个引用类型，则 new 表达式最终直接返回这个引用类型，之前创建的新对象会被丢弃，如果构造函数没有返回值，或者返回的是基本数据类型，则忽略该返回值，默认返回第一步创建的新对象。
 
@@ -437,20 +437,20 @@ ES6 中的 Promise 是一种用于管理异步操作的标准对象，它代表�
 
 ## 怎么理解ES6中 Generator的？使用场景？
 
-ES6 中的 Generator（生成器）是一种可以被“暂停执行”并在之后任意时刻“恢复执行”的特殊函数（通过 function* 声明并配合 yield 关键字使用）。常见的使用场景有：
+ES6 中的 Generator（生成器）是一种可以被“暂停执行”并在之后任意时刻“恢复执行”的特殊函数（通过 function\* 声明并配合 yield 关键字使用）。常见的使用场景有：
 
 1. 异步编程的同步化表达（async/await 的底层前身与复杂异步流控制）：虽然现代日常异步请求首选 async/await（async/await 本质上就是 Generator + Promise + 自动执行器 的语法糖），但在需要精细控制异步任务取消、竞速、重试或并发编排的复杂场景中（如 React 生态著名的 redux-saga），Generator 依然不可替代
 2. 惰性求值与无限数据序列（Lazy Evaluation）：由于 Generator 是“按需计算”的（只有调用 .next() 才会算下一个值），它可以用极低的内存开销表示无限长度的数据流（如斐波那契数列、自增 ID 生成器、无限分页数据流），完全不会造成死循环或内存溢出
 3. 快速为自定义数据结构部署可迭代接口（[Symbol.iterator]）：任何对象只要部署了 [Symbol.iterator] 方法，就能被 for...of、... 扩展运算符和 Array.from() 消费。手动编写状态机迭代器非常繁琐，而用 Generator 只需几行代码即可实现
 4. 实现轻量级状态机（State Machine）：对于具有明确状态流转规则的业务组件（如红绿灯切换、表单多步骤向导、游戏角色状态切换），使用 Generator 可以把状态转换逻辑收敛在单一循环中，无需维护外部散落的 currentState 标志位
-5. 在现代 ES2018+ 中，结合了 async/await 与 Generator 的异步生成器（async function*），配合 for await...of 循环，已成为处理流式接口响应（如大模型 SSE 打字机流式输出、分块读取大文件、分页接口自动遍历拉取）的标准利器。
+5. 在现代 ES2018+ 中，结合了 async/await 与 Generator 的异步生成器（async function\*），配合 for await...of 循环，已成为处理流式接口响应（如大模型 SSE 打字机流式输出、分块读取大文件、分页接口自动遍历拉取）的标准利器。
 
 ## 你是怎么理解ES6中Proxy的？使用场景?
 
 ES6 中的 Proxy（代理）是 JavaScript 元编程（Metaprogramming）的核心特性，它允许你为目标对象创建一个“拦截代理层”，在外界访问、修改、删除对象属性或调用函数时，提前拦截并自定义这些底层基本操作的默认行为。常见的使用场景有：
 
 1. 现代前端框架的响应式系统：Vue 3 的 reactive() 底层完全基于 Proxy 构建：当组件渲染读取属性时触发 get 收集依赖（Track），当状态被修改时触发 set 通知对应组件精准重渲染（Trigger）；
-2. 数据校验、类型约束与私有属性保护：在赋值前自动校验数据类型或取值范围，并拦截外部对内部私有属性（如 _ 开头字段）的读写与枚举；
+2. 数据校验、类型约束与私有属性保护：在赋值前自动校验数据类型或取值范围，并拦截外部对内部私有属性（如 \_ 开头字段）的读写与枚举；
 3. 不可变数据（Immutability）的实现：像 Immer.js 这样的现代不可变状态库，正是利用 Proxy 包裹原始状态树，允许开发者以“看似直接修改对象（draft.user.name = 'Bob'）”的直观写法编写代码，而 Proxy 在后台静默拦截所有修改并生成结构共享（Structural Sharing）的新对象副本，原对象丝毫不受影响。
 4. 负索引数组与安全默认值兜底（增强原生结构）：通过拦截 get 操作，实现类似 Python 的数组负索引访问（arr[-1] 获取最后一个元素），或者为不存在的属性自动提供默认值，防止深层取值报 Cannot read properties of undefined：
 5. 缓存代理、API 链式动态构建与性能监控
@@ -483,6 +483,7 @@ ES6 中的 Proxy（代理）是 JavaScript 元编程（Metaprogramming）的核�
 1. 大型前端与 Node.js 项目的架构分层与高内聚拆分（基础场景）
 
 将复杂应用拆分为职责单一的小文件，通过显式的 import / export 契约管理依赖：
+
 - api/ 目录封装网络请求模块
 - utils/ 目录封装纯工具函数（日期格式化、金额计算）
 - components/ 目录封装独立 UI 组件，彻底告别全局变量污染和脚本引入顺序地狱。
@@ -560,7 +561,7 @@ Ajax（Asynchronous JavaScript and XML，异步 JavaScript 和 XML）是一种�
 
 ## 你使用过 JavaScript 模板系统吗？
 
- Vue Template和React JSX
+Vue Template和React JSX
 
 ## 请解释变量声明提升 (hoisting)
 
@@ -687,7 +688,7 @@ compose 函数通过将多个函数串联，把前一个函数的返回值作为
 
 - 现象：全局 window.onerror 捕获到的错误信息只有孤零零的 "Script error."，行号、列号为 0，error 对象为 null，完全没有堆栈。
 - 原因：当网页加载了来自不同域名（如 CDN）的 JS 文件，且该脚本抛出了未捕获异常时，浏览器出于同源安全策略（防止恶意网站窥探第三方脚本内部信息），会刻意屏蔽所有错误细节。
-- 解决方案（缺一不可）：前端标签加属性：在 `<script>` 标签上添加 crossorigin="anonymous"，CDN 服务端加响应头：为该 JS 静态资源配置 Access-Control-Allow-Origin: *（或指定允许的业务域名）。
+- 解决方案（缺一不可）：前端标签加属性：在 `<script>` 标签上添加 crossorigin="anonymous"，CDN 服务端加响应头：为该 JS 静态资源配置 Access-Control-Allow-Origin: \*（或指定允许的业务域名）。
 
 2. 异步任务导致调用堆栈断裂（Stack Trace Truncation）
 
@@ -728,7 +729,7 @@ Promise.allSettled() 用于并行执行多个 Promise，并等待所有任务都
 class LRUCache {
   constructor(capacity) {
     if (capacity <= 0) {
-      throw new Error('Capacity must be greater than 0');
+      throw new Error("Capacity must be greater than 0");
     }
     this.capacity = capacity;
     this.cache = new Map();
@@ -770,7 +771,7 @@ class LRUCache {
     }
   }
 }
-`
+```
 
 ## 你们项目的测试覆盖率是怎么做的
 
@@ -809,10 +810,9 @@ class LRUCache {
 2. 核心回收算法
 
 - 新生代回收：将新生代平分为两个等大的半空间，From 空间（使用中）和 To 空间（空闲），新对象统一分配在 From 空间，触发回收时，检查 From 空间中的存活对象，将其复制到 To 空间并紧密排列（消除内存碎片），清空整个 From 空间，随后将 From 和 To 的角色互换。
-经历过一次（或两次）回收后依然存活，或者复制时To 空间的内存占用已超过 25%），会被移动到老生代。
+  经历过一次（或两次）回收后依然存活，或者复制时To 空间的内存占用已超过 25%），会被移动到老生代。
 
 - 老生代回收：标记-清除（Mark-Sweep）与 标记-整理（Mark-Compact）
-
   - 标记-清除（Mark-Sweep）：从根对象（如 global、当前执行栈变量）出发遍历引用链，标记所有可达的存活对象，然后直接清除未被标记的垃圾对象，缺点是清除后会产生大量不连续的内存碎片，导致后续无法分配大对象。
   - 标记-整理（Mark-Compact）：当内存碎片严重、无法满足大对象分配时触发。在标记完成后，将所有存活对象向内存一端移动并紧密排列，最后清理掉边界以外的所有内存。
 
@@ -854,7 +854,7 @@ class LRUCache {
 静态分析工具并非 100% 准确，删除前务必留意以下 3 类容易被误报的包：
 
 1. 动态引入或字符串配置的插件：例如 Babel 插件、PostCSS 插件、ESLint 共享配置或 Webpack Loader，它们往往在配置文件（如 .babelrc、postcss.config.js）中以字符串名称出现，而不是通过 import/require 引入，工具可能会误判为未使用。
-2. 仅提供全局类型声明的包：部分 @types/* 包（如 @types/node）不需要在代码中显式 import，删掉后可能导致 TS 编译报错。
+2. 仅提供全局类型声明的包：部分 @types/\* 包（如 @types/node）不需要在代码中显式 import，删掉后可能导致 TS 编译报错。
 3. CLI 命令行工具：在 package.json 的 "scripts" 字段中直接调用的包（如 rimraf、cross-env、husky），有时会被部分老版本扫描工具漏检。
 
 最佳实践
@@ -980,7 +980,7 @@ V8 无法直接理解人类编写的文本代码，需要将其转化为结构�
 
 ## 前端上传文件时如何读取文件内容
 
-小文件用 ```Blob / File``` 内置的方法读取，大文件用 ```ReadableStream``` 分块流式读取
+小文件用 `Blob / File` 内置的方法读取，大文件用 `ReadableStream` 分块流式读取
 
 ## 你最喜欢的三个 js 库是什么
 
@@ -1041,9 +1041,9 @@ SSR 水合是指在服务端渲染（SSR）中，浏览器接收到服务端预�
 由于现代框架代码都经过了 Vite、Webpack 或 Turbopack 的打包编译，必须依赖 Source Maps 才能在浏览器或编辑器中调试原始源码：
 
 - Chrome DevTools 源码断点：
-	- 在 Sources 面板中按 Ctrl + P（Mac 为 Cmd + P）输入组件文件名直接打开原始 .tsx 或 .vue 文件。
-	- 条件断点（Conditional Breakpoint）：右键行号添加条件（如 userId === 1001），仅在满足特定数据时暂停，避免在循环或高频渲染中频繁中断。
-	- 日志点（Logpoint）：无需在代码里手动写 console.log 再重新编译，直接在浏览器行号处插入日志点即可动态打印变量值。
+  - 在 Sources 面板中按 Ctrl + P（Mac 为 Cmd + P）输入组件文件名直接打开原始 .tsx 或 .vue 文件。
+  - 条件断点（Conditional Breakpoint）：右键行号添加条件（如 userId === 1001），仅在满足特定数据时暂停，避免在循环或高频渲染中频繁中断。
+  - 日志点（Logpoint）：无需在代码里手动写 console.log 再重新编译，直接在浏览器行号处插入日志点即可动态打印变量值。
 - VS Code / Cursor 零切换调试：在 IDE 中配置 launch.json（使用 pwa-chrome 调试器），启动项目后可直接在编辑器里打红点断点、悬停查看变量、单步跳过，彻底告别 console.log 调试法。
 
 3. 网络请求与服务端缓存调试（定位接口与数据流）
@@ -1117,7 +1117,7 @@ Object.keys() 仅返回对象自身所有“可枚举”（enumerable: true）�
 - this 指向：动态绑定，取决于函数被调用的方式（如对象调用、全局调用、或通过 call/apply/bind 改变）。
 - 作为构造函数 (new)：可以，可以使用 new 实例化对象，拥有自己的 prototype 属性。
 - arguments对象：有，函数内部自带类数组对象 arguments 获取实参。
-- 生成器函数(yield)：支持，可以使用 function* 和 yield 关键字。
+- 生成器函数(yield)：支持，可以使用 function\* 和 yield 关键字。
 
 箭头函数：
 
@@ -1168,8 +1168,7 @@ JSBridge（JavaScript Bridge）是连接移动端原生代码（Native，如 iOS
 
 利用 Number.prototype.toString(36) 将随机浮点数转换为 36 进制（包含 0-9 和 a-z），再截取掉前面的 "0."。
 
--适用场景：生成前端临时 DOM ID、测试数据或非关键唯一标识。
--局限：长度不固定（末尾为 0 时会被省略），只包含小写字母和数字，且 Math.random() 属于伪随机，不可用于密码、验证码或 Token。
+-适用场景：生成前端临时 DOM ID、测试数据或非关键唯一标识。-局限：长度不固定（末尾为 0 时会被省略），只包含小写字母和数字，且 Math.random() 属于伪随机，不可用于密码、验证码或 Token。
 
 2. 自定义字符集与固定长度（适合验证码、短链接）
 
@@ -1252,7 +1251,7 @@ JSBridge（JavaScript Bridge）是连接移动端原生代码（Native，如 iOS
 
 1. 查找并调用父类构造函数
 
-- 通过子类构造函数的内部属性 [[Prototype]]（即 Child.__proto__ === Parent），找到父类构造函数。
+- 通过子类构造函数的内部属性 [[Prototype]]（即 Child.**proto** === Parent），找到父类构造函数。
 - 调用父类的构造逻辑，同时将当前的 new.target（即子类构造函数 Child）传递给父类。
 
 2. 创建实例对象并绑定原型（关键一步）
